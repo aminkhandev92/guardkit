@@ -7,6 +7,8 @@ import {
   successResponse,
 } from "guardkit";
 
+import { applySecurity } from "guardkit/security";
+
 import express from "express";
 import { validateBody } from "guardkit/express";
 
@@ -57,7 +59,18 @@ console.log("HTTP error:", notFound.statusCode, notFound.code);
 
 const app = express();
 
-app.use(express.json());
+// app.use(express.json());
+applySecurity(app, {
+  headers: true,
+  cors: {
+    origins: ["http://localhost:3000"],
+  },
+  rateLimit: {
+    maxRequests: 100,
+    windowMs: 60_000,
+  },
+  maxBodyBytes: 1_048_576,
+});
 
 app.post("/users", validateBody(userSchema), (req, res) => {
   res.status(201).json(successResponse(req.body, "User created successfully."));
