@@ -8,8 +8,9 @@ import {
 } from "guardkit";
 
 import { applySecurity } from "guardkit/security";
+import { requireRole } from "guardkit/express";
 
-import express from "express";
+import express, { type RequestHandler } from "express";
 import { validateBody } from "guardkit/express";
 
 const config = defineConfig({
@@ -70,6 +71,20 @@ applySecurity(app, {
     windowMs: 60_000,
   },
   maxBodyBytes: 1_048_576,
+});
+
+// Demo only: a real app must set req.auth after verifying credentials.
+
+const demoAuthentication: RequestHandler = (req, _res, next) => {
+  req.auth = {
+    id: "demo-user",
+    roles: ["admin"],
+  };
+  next();
+};
+
+app.get("/admin", demoAuthentication, requireRole("admin"), (_req, res) => {
+  res.json(successResponse({ message: "Admin access granted." }));
 });
 
 app.post("/users", validateBody(userSchema), (req, res) => {
