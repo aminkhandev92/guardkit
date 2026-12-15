@@ -7,6 +7,9 @@ import {
   successResponse,
 } from "guardkit";
 
+import express from "express";
+import { validateBody } from "guardkit/express";
+
 const config = defineConfig({
   rateLimit: {
     maxRequests: 100,
@@ -51,5 +54,13 @@ console.log("API response:", response);
 
 const notFound = new HttpError("User not found.", 404, "USER_NOT_FOUND");
 console.log("HTTP error:", notFound.statusCode, notFound.code);
+
+const app = express();
+
+app.use(express.json());
+
+app.post("/users", validateBody(userSchema), (req, res) => {
+  res.status(201).json(successResponse(req.body, "User created successfully."));
+});
 
 console.log(`Using GuardKit ${GUARDKIT_VERSION}`);
