@@ -4,3 +4,5 @@
  * Features will be exported from here as they are added.
  */
 export { GUARDKIT_VERSION } from "./version.js";
+export { defineConfig, validateConfig } from "./config/index.js";
+export type { GuardKitConfig, RateLimitConfig } from "./config/index.js";
