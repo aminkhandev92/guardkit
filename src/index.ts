@@ -6,3 +6,5 @@
 export { GUARDKIT_VERSION } from "./version.js";
 export { defineConfig, validateConfig } from "./config/index.js";
 export type { GuardKitConfig, RateLimitConfig } from "./config/index.js";
+export * from "./utils/index.js";
+
