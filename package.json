@@ -1,0 +1,49 @@
+{
+  "name": "guardkit",
+  "version": "0.1.0",
+  "description": "A TypeScript-first backend toolkit for Node.js.",
+  "license": "MIT",
+  "author": "Amin Khan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aminkhandev92/guardkit.git"
+  },
+  "homepage": "https://github.com/aminkhandev92/guardkit#readme",
+  "bugs": {
+    "url": "https://github.com/aminkhandev92/guardkit/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "check": "tsc --project tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "backend",
+    "node",
+    "typescript",
+    "utilities",
+    "middleware"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "guardkit": "file:../.."
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

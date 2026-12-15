@@ -1,0 +1,8 @@
+{
+  "name": "guardkit-basic-example",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "guardkit": "file:../.."
+  }
+}
