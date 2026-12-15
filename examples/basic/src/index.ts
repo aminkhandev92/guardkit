@@ -76,4 +76,8 @@ app.post("/users", validateBody(userSchema), (req, res) => {
   res.status(201).json(successResponse(req.body, "User created successfully."));
 });
 
+app.listen(3000, () => {
+  console.log("GuardKit example listening at http://localhost:3000");
+});
+
 console.log(`Using GuardKit ${GUARDKIT_VERSION}`);
