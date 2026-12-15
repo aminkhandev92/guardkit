@@ -8,3 +8,5 @@ export { defineConfig, validateConfig } from "./config/index.js";
 export type { GuardKitConfig, RateLimitConfig } from "./config/index.js";
 export * from "./utils/index.js";
 export * from "./validation/index.js";
+export * from "./errors/index.js";
+export * from "./http/index.js";

@@ -3,6 +3,8 @@ import {
   validate,
   validateConfig,
   GUARDKIT_VERSION,
+  HttpError,
+  successResponse,
 } from "guardkit";
 
 const config = defineConfig({
@@ -39,5 +41,15 @@ if (result.success) {
 } else {
   console.error("Validation issues:", result.issues);
 }
+
+const response = successResponse(
+  { id: "user-1", name: "Amin" },
+  "User loaded successfully.",
+);
+
+console.log("API response:", response);
+
+const notFound = new HttpError("User not found.", 404, "USER_NOT_FOUND");
+console.log("HTTP error:", notFound.statusCode, notFound.code);
 
 console.log(`Using GuardKit ${GUARDKIT_VERSION}`);
