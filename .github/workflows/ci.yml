@@ -24,6 +24,7 @@ jobs:
 
       - run: npm ci
       - run: npm run test
-      - run: npm run check
       - run: npm run build
+      - run: npm ci --prefix examples/basic
+      - run: npm run check
       - run: npm pack --dry-run
