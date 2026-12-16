@@ -103,6 +103,6 @@ export function validate<TInput extends Record<string, unknown>>(
   return {
     success: true,
     data: data as TInput,
-    issues,
+    issues: [],
   };
 }
