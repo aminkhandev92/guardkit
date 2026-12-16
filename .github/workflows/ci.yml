@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run test
       - run: npm run build
+      - run: npm run smoke:package
       - run: npm ci --prefix examples/basic
       - run: npm run check
       - run: npm pack --dry-run
