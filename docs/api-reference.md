@@ -62,6 +62,8 @@ See [Authentication and Authorization](./authentication.md) for examples and saf
 
 ### Logging
 
+Keep secrets and tokens out of the log message text. Redaction applies to structured field names and does not scan messages.
+
 - `createLogger(options?)`: creates a JSON console logger with levels and redaction.
 - `redactFields(fields, extraKeys?)`: returns a redacted copy of structured fields.
 - Types: `Logger`, `LoggerOptions`, `LogFields`, `LogLevel`.
