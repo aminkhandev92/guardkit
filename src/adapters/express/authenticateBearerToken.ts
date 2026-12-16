@@ -41,44 +41,98 @@ export function authenticateBearerToken(
 
     const token = match[1]!;
 
+    // Promise.resolve()
+    //   .then(() =>
+    //     typeof options.secret === "function"
+    //       ? options.secret()
+    //       : options.secret,
+    //   )
+    //   .then((secret) =>
+    //     verifyToken(token, secret, {
+    //       ...(options.issuer ? { issuer: options.issuer } : {}),
+    //       ...(options.audience ? { audience: options.audience } : {}),
+    //     }),
+    //   )
+    //   .then((payload) => {
+    //     const subject = payload.sub;
+    //     const roles = stringArrayClaim(payload[options.rolesClaim ?? "roles"]);
+    //     const permissions = stringArrayClaim(
+    //       payload[options.permissionsClaim ?? "permissions"],
+    //     );
+
+    //     if (!subject || !roles) {
+    //       res
+    //         .status(401)
+    //         .json(errorResponse("INVALID_TOKEN", "The token is not valid."));
+    //       return;
+    //     }
+
+    //     req.auth = {
+    //       id: subject,
+    //       roles,
+    //       ...(permissions ? { permissions } : {}),
+    //     };
+
+    //     next();
+    //   })
+    //   .catch(() => {
+    //     res
+    //       .status(401)
+    //       .json(errorResponse("INVALID_TOKEN", "The token is not valid."));
+    //   });
+
     Promise.resolve()
       .then(() =>
         typeof options.secret === "function"
           ? options.secret()
           : options.secret,
       )
-      .then((secret) =>
-        verifyToken(token, secret, {
-          ...(options.issuer ? { issuer: options.issuer } : {}),
-          ...(options.audience ? { audience: options.audience } : {}),
-        }),
-      )
-      .then((payload) => {
-        const subject = payload.sub;
-        const roles = stringArrayClaim(payload[options.rolesClaim ?? "roles"]);
-        const permissions = stringArrayClaim(
-          payload[options.permissionsClaim ?? "permissions"],
-        );
-
-        if (!subject || !roles) {
-          res
-            .status(401)
-            .json(errorResponse("INVALID_TOKEN", "The token is not valid."));
+      .then((secret) => {
+        if (
+          typeof secret !== "string" ||
+          new TextEncoder().encode(secret).byteLength < 32
+        ) {
+          next(new TypeError("JWT secret must be at least 32 bytes long."));
           return;
         }
 
-        req.auth = {
-          id: subject,
-          roles,
-          ...(permissions ? { permissions } : {}),
-        };
+        return verifyToken(token, secret, {
+          ...(options.issuer ? { issuer: options.issuer } : {}),
+          ...(options.audience ? { audience: options.audience } : {}),
+        }).then(
+          (payload) => {
+            const subject = payload.sub;
+            const roles = stringArrayClaim(
+              payload[options.rolesClaim ?? "roles"],
+            );
+            const permissions = stringArrayClaim(
+              payload[options.permissionsClaim ?? "permissions"],
+            );
 
-        next();
+            if (!subject || !roles) {
+              res
+                .status(401)
+                .json(
+                  errorResponse("INVALID_TOKEN", "The token is not valid."),
+                );
+              return;
+            }
+
+            req.auth = {
+              id: subject,
+              roles,
+              ...(permissions ? { permissions } : {}),
+            };
+
+            next();
+          },
+          () => {
+            res
+              .status(401)
+              .json(errorResponse("INVALID_TOKEN", "The token is not valid."));
+          },
+        );
       })
-      .catch(() => {
-        res
-          .status(401)
-          .json(errorResponse("INVALID_TOKEN", "The token is not valid."));
-      });
+      .catch(next);
   };
 }
