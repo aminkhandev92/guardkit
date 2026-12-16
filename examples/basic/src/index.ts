@@ -4,6 +4,8 @@ import {
   authenticateBearerToken,
   requireRole,
   validateBody,
+  cacheControl,
+  compressResponses,
 } from "guardkit/express";
 
 import {
@@ -14,6 +16,8 @@ import {
   HttpError,
   successResponse,
   createLogger,
+  createMemoryCache,
+  getPagination,
 } from "guardkit";
 
 import { applySecurity } from "guardkit/security";
@@ -89,6 +93,26 @@ applySecurity(app, {
   },
   maxBodyBytes: 1_048_576,
 });
+
+app.use(compressResponses());
+
+app.get(
+  "/public-info",
+  cacheControl({ visibility: "public", maxAgeSeconds: 60 }),
+  (_req, res) => {
+    res.json(successResponse({ message: "This response can be cached." }));
+  },
+);
+
+const cache = createMemoryCache<string>({
+  maxEntries: 100,
+  defaultTtlMs: 60_000,
+});
+
+cache.set("greeting", "Hello from GuardKit");
+console.log("Cached greeting:", cache.get("greeting"));
+
+console.log("Pagination:", getPagination(2, 10, 45));
 
 const upload = createUploadMiddleware(
   {
