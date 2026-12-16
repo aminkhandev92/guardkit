@@ -64,5 +64,8 @@
     "helmet": "^9.0.0",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
   }
 }

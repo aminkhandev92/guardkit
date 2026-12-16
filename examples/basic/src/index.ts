@@ -8,8 +8,7 @@ import {
 } from "guardkit";
 
 import { applySecurity } from "guardkit/security";
-import { requireRole } from "guardkit/express";
-
+import { authenticateBearerToken, requireRole } from "guardkit/express";
 import express, { type RequestHandler } from "express";
 import { validateBody } from "guardkit/express";
 
@@ -75,17 +74,32 @@ applySecurity(app, {
 
 // Demo only: a real app must set req.auth after verifying credentials.
 
-const demoAuthentication: RequestHandler = (req, _res, next) => {
-  req.auth = {
-    id: "demo-user",
-    roles: ["admin"],
-  };
-  next();
-};
+// const demoAuthentication: RequestHandler = (req, _res, next) => {
+//   req.auth = {
+//     id: "demo-user",
+//     roles: ["admin"],
+//   };
+//   next();
+// };
 
-app.get("/admin", demoAuthentication, requireRole("admin"), (_req, res) => {
-  res.json(successResponse({ message: "Admin access granted." }));
-});
+// app.get("/admin", demoAuthentication, requireRole("admin"), (_req, res) => {
+//   res.json(successResponse({ message: "Admin access granted." }));
+// });
+
+const jwtSecret = process.env.GUARDKIT_JWT_SECRET;
+
+if (!jwtSecret) {
+  throw new Error("Set GUARDKIT_JWT_SECRET before starting the example.");
+}
+
+app.get(
+  "/admin",
+  authenticateBearerToken({ secret: jwtSecret }),
+  requireRole("admin"),
+  (_req, res) => {
+    res.json(successResponse({ message: "Admin access granted." }));
+  },
+);
 
 app.post("/users", validateBody(userSchema), (req, res) => {
   res.status(201).json(successResponse(req.body, "User created successfully."));
