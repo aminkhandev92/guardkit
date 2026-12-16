@@ -1,3 +1,6 @@
+import multer from "multer";
+import { createUploadMiddleware } from "guardkit/express";
+
 import {
   defineConfig,
   validate,
@@ -70,6 +73,28 @@ applySecurity(app, {
     windowMs: 60_000,
   },
   maxBodyBytes: 1_048_576,
+});
+
+const upload = createUploadMiddleware(
+  {
+    fieldName: "file",
+    maxFileSizeBytes: 5 * 1024 * 1024,
+    maxFiles: 1,
+    allowedMimeTypes: ["image/jpeg", "image/png"],
+  },
+  multer.memoryStorage(),
+);
+
+app.post("/uploads", upload, (req, res) => {
+  const file = req.file;
+
+  res.status(201).json(
+    successResponse({
+      originalName: file?.originalname,
+      mimeType: file?.mimetype,
+      sizeBytes: file?.size,
+    }),
+  );
 });
 
 // Demo only: a real app must set req.auth after verifying credentials.
