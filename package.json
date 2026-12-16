@@ -33,13 +33,16 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "docs",
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsc --project tsconfig.build.json",
     "check": "tsc --project tsconfig.json --noEmit",
     "example": "tsx examples/basic/src/index.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc --project tsconfig.build.json"
   },
   "keywords": [
     "backend",
