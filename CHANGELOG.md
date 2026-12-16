@@ -2,7 +2,7 @@
 
 All notable GuardKit changes will be documented here.
 
-GuardKit has not had a public release. This changelog currently records the development work included in the unreleased `0.1.0` package line.
+GuardKit has not had a public release. This changelog records the development work prepared for the upcoming `0.1.0-alpha.0` release.
 
 ## Unreleased
 

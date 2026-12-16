@@ -1,6 +1,6 @@
 {
   "name": "@aminkhan92/guardkit",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.0",
   "private": true,
   "description": "A TypeScript-first backend toolkit for Node.js.",
   "license": "MIT",
