@@ -5,6 +5,7 @@ import { createToken } from "../../auth/tokens.js";
 import { validateBody } from "./validateBody.js";
 import { authenticateBearerToken } from "./authenticateBearerToken.js";
 import { requireRole } from "./authorization.js";
+import type { ErrorRequestHandler } from "express";
 const secret = "test-secret-that-is-at-least-32-bytes-long";
 
 const userSchema = {
@@ -27,17 +28,29 @@ function createValidationApp() {
   return app;
 }
 
-function createProtectedApp() {
+// function createProtectedApp() {
+
+function createProtectedApp(
+  authSecret: string | (() => string | Promise<string>) = secret,
+) {
   const app = express();
 
   app.get(
     "/admin",
-    authenticateBearerToken({ secret }),
+    authenticateBearerToken({ secret: authSecret }),
     requireRole("admin"),
     (_req, res) => {
       res.json({ message: "Admin access granted." });
     },
   );
+
+  const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+    res.status(500).json({
+      message: error instanceof Error ? error.message : "Internal error",
+    });
+  };
+
+  app.use(errorHandler);
 
   return app;
 }
@@ -80,6 +93,30 @@ describe("Express authentication and authorization middleware", () => {
       .expect(401);
 
     expect(response.body.error.code).toBe("UNAUTHENTICATED");
+  });
+
+  it("passes secret provider failures to Express error handling", async () => {
+    const app = createProtectedApp(() => {
+      throw new Error("secret provider failed");
+    });
+
+    const response = await request(app)
+      .get("/admin")
+      .set("Authorization", "Bearer token")
+      .expect(500);
+
+    expect(response.body.message).toBe("secret provider failed");
+  });
+
+  it("passes a too-short secret to Express error handling", async () => {
+    const response = await request(createProtectedApp("short"))
+      .get("/admin")
+      .set("Authorization", "Bearer token")
+      .expect(500);
+
+    expect(response.body.message).toBe(
+      "JWT secret must be at least 32 bytes long.",
+    );
   });
 
   it("allows a valid token with the required role", async () => {
