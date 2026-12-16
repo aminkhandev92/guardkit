@@ -1,6 +1,7 @@
 import cors from "cors";
 import express, { type Application, type RequestHandler } from "express";
-import rateLimit from "express-rate-limit";
+// import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { validateConfig } from "../config/validateConfig.js";
 import type { SecurityConfig } from "./types.js";

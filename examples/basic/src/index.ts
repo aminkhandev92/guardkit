@@ -1,5 +1,10 @@
 import multer from "multer";
-import { createUploadMiddleware } from "guardkit/express";
+import {
+  createUploadMiddleware,
+  authenticateBearerToken,
+  requireRole,
+  validateBody,
+} from "guardkit/express";
 
 import {
   defineConfig,
@@ -8,12 +13,22 @@ import {
   GUARDKIT_VERSION,
   HttpError,
   successResponse,
+  createLogger,
 } from "guardkit";
 
 import { applySecurity } from "guardkit/security";
-import { authenticateBearerToken, requireRole } from "guardkit/express";
 import express, { type RequestHandler } from "express";
-import { validateBody } from "guardkit/express";
+// import { createLogger } from "../../../src/index.js";
+
+const logger = createLogger({
+  level: "debug",
+  service: "guardkit-example",
+});
+
+logger.info("Example server configured", {
+  port: 3000,
+  accessToken: "this value should be redacted",
+});
 
 const config = defineConfig({
   rateLimit: {
