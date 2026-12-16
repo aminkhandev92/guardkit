@@ -42,7 +42,8 @@
     "example": "tsx examples/basic/src/index.ts",
     "test": "vitest run",
     "clean": "node scripts/clean.mjs",
-    "build": "npm run clean && tsc --project tsconfig.build.json"
+    "build": "npm run clean && tsc --project tsconfig.build.json",
+    "smoke:package": "node scripts/package-smoke.mjs"
   },
   "keywords": [
     "backend",
