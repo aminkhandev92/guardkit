@@ -1,6 +1,6 @@
 # Express Integration
 
-GuardKit keeps Express-specific helpers in the `guardkit/express` entry point. Server security setup is available from `guardkit/security`.
+GuardKit keeps Express-specific helpers in the `@aminkhan92/guardkit/express` entry point. Server security setup is available from `@aminkhan92/guardkit/security`.
 
 Install Express and the packages required by the features you use. GuardKit’s Express and security adapters declare their integration packages as peer dependencies.
 
@@ -8,9 +8,13 @@ Install Express and the packages required by the features you use. GuardKit’s 
 
 ```typescript
 import express from "express";
-import { defineConfig, validateConfig, successResponse } from "guardkit";
-import { applySecurity } from "guardkit/security";
-import { compressResponses } from "guardkit/express";
+import {
+  defineConfig,
+  validateConfig,
+  successResponse,
+} from "@aminkhan92/guardkit";
+import { applySecurity } from "@aminkhan92/guardkit/security";
+import { compressResponses } from "@aminkhan92/guardkit/express";
 
 const app = express();
 
@@ -49,7 +53,7 @@ Compression is optional. Register `compressResponses()` before routes so it can 
 ## Validate request bodies
 
 ```typescript
-import { validateBody } from "guardkit/express";
+import { validateBody } from "@aminkhan92/guardkit/express";
 
 const userSchema = {
   firstName: {
@@ -78,7 +82,7 @@ Invalid bodies receive a 400 JSON response. The validation engine currently supp
 Use `createToken()` when issuing a token after your application has authenticated a user. Keep the signing secret in an environment variable.
 
 ```typescript
-import { createToken } from "guardkit";
+import { createToken } from "@aminkhan92/guardkit";
 
 const token = await createToken({
   subject: user.id,
@@ -92,7 +96,10 @@ const token = await createToken({
 Verify incoming tokens with the Express middleware:
 
 ```typescript
-import { authenticateBearerToken, requireRole } from "guardkit/express";
+import {
+  authenticateBearerToken,
+  requireRole,
+} from "@aminkhan92/guardkit/express";
 
 app.get(
   "/admin",
@@ -124,7 +131,7 @@ Choose a Multer storage engine in your application. This example stores small fi
 
 ```typescript
 import multer from "multer";
-import { createUploadMiddleware } from "guardkit/express";
+import { createUploadMiddleware } from "@aminkhan92/guardkit/express";
 
 const imageUpload = createUploadMiddleware(
   {
@@ -154,7 +161,7 @@ For this route, send a `multipart/form-data` request with a file field named `fi
 ## Set response cache headers
 
 ```typescript
-import { cacheControl } from "guardkit/express";
+import { cacheControl } from "@aminkhan92/guardkit/express";
 
 app.get(
   "/public-info",

@@ -10,7 +10,7 @@ GuardKit is an under-development TypeScript toolkit for Node.js backends. Its AP
 
 ## Installation status
 
-GuardKit is not published to npm yet. The package name is reserved for this project, but installation instructions will be added when a release is available.
+GuardKit is not published to npm yet. The planned scoped package name is `@aminkhan92/guardkit`; installation instructions will be added when a release is available.
 
 For local development, clone the repository, install dependencies, and build:
 
@@ -23,7 +23,7 @@ npm run build
 ## Define and validate configuration
 
 ```typescript
-import { defineConfig, validateConfig } from "guardkit";
+import { defineConfig, validateConfig } from "@aminkhan92/guardkit";
 
 const config = defineConfig({
   rateLimit: {
@@ -46,7 +46,7 @@ validateConfig(config);
 ## Validate request data
 
 ```typescript
-import { validate } from "guardkit";
+import { validate } from "@aminkhan92/guardkit";
 
 const userSchema = {
   firstName: {
@@ -77,7 +77,7 @@ if (result.success) {
 
 ## Express adapters
 
-Express-specific helpers are imported from `guardkit/express`. Security setup is imported from `guardkit/security`.
+Express-specific helpers are imported from `@aminkhan92/guardkit/express`. Security setup is imported from `@aminkhan92/guardkit/security`.
 
 See [Express integration](./express.md) for validation, security, authentication, and upload examples.
 

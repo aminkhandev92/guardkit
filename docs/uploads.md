@@ -1,12 +1,12 @@
 # File Uploads
 
-GuardKit provides Express upload middleware built on Multer. Import `createUploadMiddleware()` from `guardkit/express` and choose a Multer storage engine in your app.
+GuardKit provides Express upload middleware built on Multer. Import `createUploadMiddleware()` from `@aminkhan92/guardkit/express` and choose a Multer storage engine in your app.
 
 ## Configure an upload field
 
 ```typescript
 import multer from "multer";
-import { createUploadMiddleware } from "guardkit/express";
+import { createUploadMiddleware } from "@aminkhan92/guardkit/express";
 
 const uploadImage = createUploadMiddleware(
   {

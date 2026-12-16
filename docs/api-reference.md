@@ -4,13 +4,13 @@ This page summarizes GuardKit's current public entry points. GuardKit is under d
 
 ## Package entry points
 
-| Import path         | Purpose                                                                                                            |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `guardkit`          | Core utilities, configuration, validation, errors, auth helpers, uploads config, logging, and performance helpers. |
-| `guardkit/express`  | Express validation, authentication and authorization, upload, cache header, and compression middleware.            |
-| `guardkit/security` | Express server security setup.                                                                                     |
+| Import path                     | Purpose                                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `@aminkhan92/guardkit`          | Core utilities, configuration, validation, errors, auth helpers, uploads config, logging, and performance helpers. |
+| `@aminkhan92/guardkit/express`  | Express validation, authentication and authorization, upload, cache header, and compression middleware.            |
+| `@aminkhan92/guardkit/security` | Express server security setup.                                                                                     |
 
-## Core package: `guardkit`
+## Core package: `@aminkhan92/guardkit`
 
 ### Version
 
@@ -75,7 +75,7 @@ Keep secrets and tokens out of the log message text. Redaction applies to struct
 - `createCacheControlHeader(options)`: builds a Cache-Control header value.
 - Types: `MemoryCache`, `MemoryCacheOptions`, `Pagination`, `CacheHeaderOptions`.
 
-## Express package: `guardkit/express`
+## Express package: `@aminkhan92/guardkit/express`
 
 - `validateBody(schema)`: validates an Express JSON body and replaces it with the validated copy.
 - `authenticateBearerToken(options)`: verifies a Bearer JWT and populates `req.auth`.
@@ -89,7 +89,7 @@ Keep secrets and tokens out of the log message text. Redaction applies to struct
 
 See [Express Integration](./express.md) and [File Uploads](./uploads.md).
 
-## Security package: `guardkit/security`
+## Security package: `@aminkhan92/guardkit/security`
 
 - `applySecurity(app, config?)`: installs Helmet headers, optional CORS, IP rules, rate limiting, and JSON parsing.
 - Types: `SecurityConfig`, `CorsConfig`, `IpRulesConfig`.

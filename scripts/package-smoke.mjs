@@ -9,21 +9,14 @@ import {
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repositoryRoot = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "..",
-);
+const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const npmCli = process.env.npm_execpath;
 
 if (!npmCli) {
   throw new Error("Run this script through an npm script.");
 }
 
-const temporaryParent = resolve(
-  repositoryRoot,
-  "node_modules",
-  ".cache",
-);
+const temporaryParent = resolve(repositoryRoot, "node_modules", ".cache");
 mkdirSync(temporaryParent, { recursive: true });
 
 const temporaryDirectory = mkdtempSync(
@@ -40,13 +33,7 @@ try {
 
   const packOutput = execFileSync(
     process.execPath,
-    [
-      npmCli,
-      "pack",
-      "--json",
-      "--pack-destination",
-      temporaryDirectory,
-    ],
+    [npmCli, "pack", "--json", "--pack-destination", temporaryDirectory],
     {
       cwd: repositoryRoot,
       encoding: "utf8",
@@ -60,10 +47,9 @@ try {
   }
 
   const tarballPath = join(temporaryDirectory, packInfo.filename);
-  const relativeTarballPath = relative(
-    consumerDirectory,
-    tarballPath,
-  ).split(sep).join("/");
+  const relativeTarballPath = relative(consumerDirectory, tarballPath)
+    .split(sep)
+    .join("/");
 
   writeFileSync(
     join(consumerDirectory, "package.json"),
@@ -74,7 +60,7 @@ try {
         type: "module",
         dependencies: {
           ...packageJson.peerDependencies,
-          guardkit: `file:${relativeTarballPath}`,
+          "@aminkhan92/guardkit": `file:${relativeTarballPath}`,
         },
       },
       null,
@@ -103,9 +89,9 @@ try {
   writeFileSync(
     smokeFile,
     `
-import * as core from "guardkit";
-import * as expressAdapter from "guardkit/express";
-import * as security from "guardkit/security";
+import * as core from "@aminkhan92/guardkit";
+import * as expressAdapter from "@aminkhan92/guardkit/express";
+import * as security from "@aminkhan92/guardkit/security";
 
 const checks = [
   ["guardkit", core, ["createLogger", "defineConfig"]],
@@ -140,7 +126,9 @@ console.log("Package install and import smoke test passed.");
   const resolvedTemporaryDirectory = resolve(temporaryDirectory);
 
   if (!resolvedTemporaryDirectory.startsWith(`${resolvedParent}${sep}`)) {
-    throw new Error("Refusing to remove a temporary path outside node_modules/.cache.");
+    throw new Error(
+      "Refusing to remove a temporary path outside node_modules/.cache.",
+    );
   }
 
   rmSync(resolvedTemporaryDirectory, { recursive: true, force: true });

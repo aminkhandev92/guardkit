@@ -1,6 +1,6 @@
 # Validation Reference
 
-GuardKit provides a small object schema format and a runtime validator. Import the framework-independent `validate()` function from `guardkit`, or use `validateBody()` from `guardkit/express` to validate an Express request body.
+GuardKit provides a small object schema format and a runtime validator. Import the framework-independent `validate()` function from `@aminkhan92/guardkit`, or use `validateBody()` from `@aminkhan92/guardkit/express` to validate an Express request body.
 
 ## Define a schema
 
@@ -52,7 +52,7 @@ Minimum and maximum currently apply to string lengths, not numeric values. Empty
 ## Validate data
 
 ```typescript
-import { validate } from "guardkit";
+import { validate } from "@aminkhan92/guardkit";
 
 const result = validate(userSchema, {
   firstName: " Amin ",
@@ -72,7 +72,7 @@ When validation succeeds, `data` contains a copy of the input with configured st
 ## Express request body validation
 
 ```typescript
-import { validateBody } from "guardkit/express";
+import { validateBody } from "@aminkhan92/guardkit/express";
 
 app.post("/users", validateBody(userSchema), (req, res) => {
   res.status(201).json({ user: req.body });
