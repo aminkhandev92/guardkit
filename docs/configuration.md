@@ -3,7 +3,7 @@
 GuardKit configuration is a typed JavaScript or TypeScript object. Use `defineConfig()` for editor guidance, then call `validateConfig()` to check supported values at runtime.
 
 ```typescript
-import { defineConfig, validateConfig } from "guardkit";
+import { defineConfig, validateConfig } from "@aminkhan92/guardkit";
 
 const config = defineConfig({
   rateLimit: {
@@ -54,7 +54,7 @@ The root configuration helper stores this value; it does not install rate limiti
 
 ## `security` options
 
-These options are used by `applySecurity(app, config.security)` from `guardkit/security`.
+These options are used by `applySecurity(app, config.security)` from `@aminkhan92/guardkit/security`.
 
 | Option                  | Type             | Default and behavior                                                      |
 | ----------------------- | ---------------- | ------------------------------------------------------------------------- |

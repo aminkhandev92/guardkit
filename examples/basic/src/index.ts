@@ -6,7 +6,7 @@ import {
   validateBody,
   cacheControl,
   compressResponses,
-} from "guardkit/express";
+} from "@aminkhan92/guardkit/express";
 
 import {
   defineConfig,
@@ -18,9 +18,9 @@ import {
   createLogger,
   createMemoryCache,
   getPagination,
-} from "guardkit";
+} from "@aminkhan92/guardkit";
 
-import { applySecurity } from "guardkit/security";
+import { applySecurity } from "@aminkhan92/guardkit/security";
 import express, { type RequestHandler } from "express";
 // import { createLogger } from "../../../src/index.js";
 

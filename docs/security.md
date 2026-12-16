@@ -1,11 +1,11 @@
 # Security Reference
 
-GuardKit's Express security setup is imported from `guardkit/security`:
+GuardKit's Express security setup is imported from `@aminkhan92/guardkit/security`:
 
 ```typescript
 import express from "express";
-import { defineConfig, validateConfig } from "guardkit";
-import { applySecurity } from "guardkit/security";
+import { defineConfig, validateConfig } from "@aminkhan92/guardkit";
+import { applySecurity } from "@aminkhan92/guardkit/security";
 
 const app = express();
 
@@ -15,8 +15,8 @@ const config = defineConfig({
     cors: { origins: ["https://app.example.com"] },
     rateLimit: { maxRequests: 100, windowMs: 60_000 },
     maxBodyBytes: 1_048_576,
-    ipRules: { deny: ["198.51.100.20"] }
-  }
+    ipRules: { deny: ["198.51.100.20"] },
+  },
 });
 
 validateConfig(config);
@@ -62,7 +62,7 @@ This applies one server-wide rate limit to requests passing through the configur
 ### JSON request size
 
 ```typescript
-maxBodyBytes: 1_048_576
+maxBodyBytes: 1_048_576;
 ```
 
 The value is bytes. The adapter defaults to 1 MiB when omitted. `applySecurity()` installs `express.json()`, so configure it before routes and do not put another JSON parser ahead of it if you rely on this limit.

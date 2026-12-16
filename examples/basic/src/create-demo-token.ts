@@ -1,4 +1,4 @@
-import { createToken } from "guardkit";
+import { createToken } from "@aminkhan92/guardkit";
 
 const secret = process.env.GUARDKIT_JWT_SECRET;
 

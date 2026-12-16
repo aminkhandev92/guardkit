@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "guardkit": "file:../.."
+    "@aminkhan92/guardkit": "file:../.."
   }
 }

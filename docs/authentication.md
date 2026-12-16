@@ -7,7 +7,7 @@ GuardKit currently provides password hashing helpers, HS256 JWT helpers, Bearer-
 Use `hashPassword()` before storing a password. Store the returned hash string in the user record, not the original password.
 
 ```typescript
-import { hashPassword, verifyPassword } from "guardkit";
+import { hashPassword, verifyPassword } from "@aminkhan92/guardkit";
 
 const passwordHash = await hashPassword(password);
 // Store passwordHash in your user database.
@@ -22,7 +22,7 @@ GuardKit uses Node.js `scrypt` with a random salt and a timing-safe key comparis
 Call `createToken()` only after your application has verified a user's credentials. Give tokens a short lifetime appropriate to your application.
 
 ```typescript
-import { createToken } from "guardkit";
+import { createToken } from "@aminkhan92/guardkit";
 
 const token = await createToken({
   subject: user.id,
@@ -42,7 +42,7 @@ import {
   authenticateBearerToken,
   requireRole,
   requirePermissions,
-} from "guardkit/express";
+} from "@aminkhan92/guardkit/express";
 
 const authenticate = authenticateBearerToken({
   secret: () => {
@@ -79,7 +79,7 @@ Missing credentials return 401. Invalid tokens return 401. A valid identity that
 - `requireRole("admin", "support")` permits access when the identity has **any** listed role.
 - `requirePermissions("users:read", "users:export")` requires **all** listed permissions.
 - `requireAuth` checks that `req.auth` exists. Place authentication middleware before it.
-- `hasRole()` and `hasPermissions()` are framework-independent helpers available from `guardkit`.
+- `hasRole()` and `hasPermissions()` are framework-independent helpers available from `@aminkhan92/guardkit`.
 - `defineRoles()` and `definePermissions()` preserve string literal types for TypeScript guidance.
 
 ## Password and token safety
