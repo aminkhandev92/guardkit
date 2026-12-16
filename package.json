@@ -52,7 +52,7 @@
     "middleware"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "peerDependencies": {
     "compression": "^1.7.4",

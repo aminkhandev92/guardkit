@@ -33,7 +33,7 @@ See the [API reference](docs/api-reference.md) for public import paths and the g
 
 ## Requirements
 
-- Node.js 20 or later
+- Node.js 22.12 or later
 - TypeScript 5.9 or later for TypeScript projects
 - Express 4 or 5 for Express integrations
 
